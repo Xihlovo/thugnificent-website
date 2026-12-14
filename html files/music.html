@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thugnificent | Music</title>
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -16,7 +18,6 @@
         <nav>
             <ul>
                 <li><a href="index.html">Home</a></li>
-                <li><a href="music.html">Music</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="tour.html">Tour</a></li>
             </ul>
@@ -27,8 +28,9 @@
         <!-- Discography Section -->
         <section class="discography">
             <h2>Discography</h2>
-            <div class="album-grid">
-                
+
+                 <div class="cover-flow">
+
                 <div class="album-item">
                     <!-- INSERT ALBUM 1 COVER HERE -->
                     <img src="images/NiggasnComputers.png" alt="Niggas and Computers Album">
@@ -53,24 +55,47 @@
             </div>
         </section>
 
-        <!-- Visual Evidence Section -->
-        <section class="visual-evidence">
-            <h2>Visual Evidence<br>(The Proof)</h2>
-            <div class="gallery-grid">
-                <!-- INSERT 6 GALLERY IMAGES HERE -->
-                <img src="images/WoodcrestThug.png" alt="Mansion">
-                <img src="images/Thugnificent money throw.jpg" alt="Statues">
-                <img src="images/ThugnificentFanArt.jpeg" alt="Painting">
-                <img src="images/ThugnificentBbalJersey.jpeg" alt="Afro Puffs">
-                <img src="images/lethal interjection come up.jpeg" alt="Lethal Interjection">
-                <img src="images/ThugnificentChain.webp" alt="Gold Chains">
-            </div>
-        </section>
+      <!-- Visual Evidence Section -->
+<section class="visual-evidence">
+    <h2>Visual Evidence<br>(The Proof)</h2>
+    
+    <div class="gallery-grid">
+        <a href="images/thug-music-video.png" class="gallery-item">
+            <img src="images/thug-music-video.png" alt="Music Video">
+        </a>
+        <a href="images/thugnificent-money-throw.jpg" class="gallery-item">
+            <img src="images/thugnificent-money-throw.jpg" alt="Money Throw">
+        </a>
+        <a href="images/thugnificent-art.jpeg" class="gallery-item">
+            <img src="images/thugnificent-art.jpeg" alt="Artwork">
+        </a>
+        <a href="images/thugnificent-reflecting.jpg" class="gallery-item">
+            <img src="images/thugnificent-reflecting.jpg" alt="Reflecting">
+        </a>
+        <a href="images/the-story-of-thugnificent.jpg" class="gallery-item">
+            <img src="images/the-story-of-thugnificent.jpg" alt="The Story">
+        </a>
+        <a href="images/thugnificent-chain.webp" class="gallery-item">
+            <img src="images/thugnificent-chain.webp" alt="Gold Chain">
+        </a>
+    </div>
+</section>
+
+<!-- The Lightbox (hidden by default) -->
+<div id="lightbox" class="lightbox">
+    <span class="close-btn">&times;</span>
+    <img id="lightbox-img" src="" alt="Enlarged Image">
+    <a class="prev-btn">&#10094;</a>
+    <a class="next-btn">&#10095;</a>
+</div>
     </main>
+
+     <hr class="footer-line">
 
     <footer>
         <p>&copy; 2012 Thugnificent / Otis Jenkins. All rights reserved. Powered by MySpace &amp; Tumblr. Contact: <a href="mailto:management@thugnificent.com">management@thugnificent.com</a>.</p>
     </footer>
-
+    <!-- Lightbox JavaScript -->
+    <script src="js/script.js"></script>
 </body>
 </html>

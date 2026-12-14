@@ -116,3 +116,422 @@
         width: 80px;
     }
 }
+
+/* --- NEW SINGLE SECTION --- */
+.new-single {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* This creates the side-by-side layout for the image and text */
+.single-content {
+    display: flex;
+    align-items: center; /* Vertically centers the text with the image */
+    justify-content: space-between;
+    gap: 40px; /* Space between image and text */
+}
+
+/* Image on the left */
+.single-image {
+    flex: 1; /* Takes up half the space */
+    max-width: 400px; 
+}
+
+.single-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px; 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* Gives it that retro 2010s shadow */
+}
+
+/* Text on the right */
+.single-text {
+    flex: 1; /* Takes up the other half */
+    text-align: left;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* --- MOBILE RESPONSIVENESS (Stack on phones) --- */
+@media (max-width: 768px) {
+    .single-content {
+        flex-direction: column; /* Stacks image on top, text below */
+        gap: 20px;
+    }
+    
+    .single-text {
+        text-align: center;
+    }
+}
+
+/* --- STICKY HEADER & NAVIGATION --- */
+header {
+    position: fixed; /* Keeps it at the top of the screen */
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #ffffff; /* White background so text doesn't overlap */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow to separate it from the page */
+    z-index: 1000; /* Ensures it stays above images and text */
+    padding: 10px 30px; /* Space inside the header */
+    box-sizing: border-box;
+    
+    /* Flexbox to put logo left and nav right */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Fix the logo size */
+.logo img {
+    width: 80px;
+    height: auto;
+    display: block;
+}
+
+/* Navigation list styling */
+nav ul {
+    display: flex; /* Puts links horizontally */
+    list-style: none; /* Removes bullet points */
+    margin: 0;
+    padding: 0;
+    gap: 30px; /* Space between each link */
+    align-items: center;
+}
+
+/* Navigation links */
+nav a {
+    text-decoration: none; /* Removes underline */
+    color: #000000;
+    font-weight: 700;
+    font-size: 1rem;
+    text-transform: uppercase; /* Makes it look a bit more 2010s */
+    transition: color 0.3s ease;
+}
+
+/* Hover effect */
+nav a:hover {
+    color: #9E1700; /* Changes color when you hover (using the maroon from before) */
+}
+
+/* Push the rest of the website down so it doesn't hide under the fixed header */
+body {
+    padding-top: 100px; /* Adjust this if your header is taller/shorter */
+}
+
+/* --- MOBILE OPTIMIZATION --- */
+@media (max-width: 768px) {
+    
+    /* 1. Stack the header items */
+    header {
+        flex-direction: column; /* Puts logo on top, nav on bottom */
+        padding: 10px;
+        gap: 10px;
+    }
+
+    /* 2. Adjust nav spacing for thumbs */
+    nav ul {
+        gap: 15px; /* Closer together so they fit */
+        flex-wrap: wrap; /* Allows them to drop to a new line if needed */
+        justify-content: center;
+    }
+
+    nav a {
+        font-size: 0.9rem; /* Slightly smaller text */
+    }
+
+    /* 3. Adjust body padding since the header is now taller */
+    body {
+        padding-top: 130px; /* Increase this so the content doesn't hide under the taller header */
+    }
+
+    /* 4. Make the Hero text smaller so it fits */
+    .hero-text h1 {
+        font-size: 1.8rem; 
+    }
+    
+    .hero-text p {
+        font-size: 1rem;
+    }
+
+    /* 5. Stack the New Single section (Image on top, text below) */
+    .single-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .single-text {
+        text-align: center;
+    }
+    
+    /* 6. Stack the partners */
+    .partner-logos {
+        flex-wrap: wrap; /* Allows logos to wrap on small screens */
+        justify-content: center;
+    }
+}
+
+.footer-line {
+    border: 0; /* Removes the default 3D look */
+    height: 1px; /* Makes it a thin line */
+    background: #ccc; /* Light grey color */
+    margin: 40px 0; /* Adds space above and below it */
+}
+
+/* --- COVER FLOW DISCography --- */
+.discography {
+    background: #e5e5e5; /* Light grey 2010s background */
+    padding: 50px 20px;
+    text-align: center;
+    overflow: hidden; /* Prevents scrollbars from the 3D effect */
+}
+
+.cover-flow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0px; /* Overlap them slightly */
+    perspective: 1200px; /* The 3D depth */
+    padding: 50px 0;
+}
+
+.album-item {
+    width: 220px; /* Size of the album */
+    transition: all 0.4s ease;
+    position: relative;
+    cursor: pointer;
+    transform: rotateY(45deg) scale(0.8); /* Tilted back by default */
+    opacity: 0.7; 
+    z-index: 1;
+}
+
+.album-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 3px solid #fff; /* White CD case border */
+    box-shadow: -5px 10px 20px rgba(0,0,0,0.4);
+}
+
+/* Style the text inside the album */
+.album-item h3 {
+    font-size: 0.9rem;
+    margin-top: 10px;
+    margin-bottom: 2px;
+    color: #333;
+}
+
+.album-item p {
+    font-size: 0.8rem;
+    color: #666;
+    margin: 0;
+}
+
+/* --- THE HOVER EFFECT --- */
+.album-item:hover {
+    transform: rotateY(0deg) scale(1.3); /* Flattens out and pops out */
+    opacity: 1;
+    z-index: 10;
+}
+
+/* Tilt the left and right albums inward */
+.album-item:first-child {
+    transform: rotateY(30deg) scale(0.85);
+}
+
+.album-item:last-child {
+    transform: rotateY(-30deg) scale(0.85);
+}
+
+.album-item:first-child:hover,
+.album-item:last-child:hover {
+    transform: rotateY(0deg) scale(1.3);
+}
+
+/* --- MOBILE FIX --- */
+@media (max-width: 768px) {
+    .cover-flow {
+        flex-direction: column;
+        gap: 40px;
+        perspective: none;
+    }
+    
+    .album-item,
+    .album-item:first-child, 
+    .album-item:last-child {
+        transform: none; /* Removes tilt on phones */
+        opacity: 1;
+        width: 80%;
+    }
+}
+
+/* --- GALLERY GRID --- */
+.visual-evidence {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.gallery-grid {
+    display: grid;
+    /* This creates exactly 3 columns */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.gallery-item {
+    display: block;
+    overflow: hidden;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    aspect-ratio: 1 / 1; /* Forces the box to be a perfect square */
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Makes sure images fit the square without stretching */
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1); /* Slight zoom effect on hover */
+}
+
+/* --- LIGHTBOX (The Popup) --- */
+.lightbox {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 2000; /* On top of everything */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9); /* Dark overlay */
+    align-items: center;
+    justify-content: center;
+}
+
+/* Show the lightbox when active */
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 80%;
+    max-height: 80vh;
+    border: 4px solid #fff;
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+}
+
+/* Buttons inside the Lightbox */
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.prev-btn, .next-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 20px;
+    user-select: none;
+}
+
+.prev-btn { left: 20px; }
+.next-btn { right: 20px; }
+
+.prev-btn:hover, .next-btn:hover { color: #9E1700; }
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on phones */
+    }
+}
+
+/* --- BIO OVERLAY SECTION --- */
+.bio-overlay-container {
+    position: relative; /* Acts as the anchor for the text */
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 40px auto; /* Centers the whole box */
+    border: 4px solid #000; /* Optional: gives it a cool poster frame */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    overflow: hidden;
+}
+
+.bio-bg-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* Slightly dims the image so the text pops more */
+    filter: brightness(0.85); 
+}
+
+/* --- TOP LEFT TEXT (BLACK) --- */
+.bio-top-left {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    max-width: 45%; /* Stops the text from covering the whole image */
+    color: #000000;
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    /* White semi-transparent background so black text is readable */
+    background-color: rgba(255, 255, 255, 0.75); 
+    padding: 15px;
+    border-radius: 4px;
+}
+
+/* --- BOTTOM RIGHT TEXT (CYAN) --- */
+.bio-bottom-right {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    max-width: 45%;
+    color: #00FFFF; /* Cyan */
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    /* Dark semi-transparent background so cyan text pops */
+    background-color: rgba(0, 0, 0, 0.75); 
+    padding: 15px;
+    border-radius: 4px;
+    /* A cool retro text shadow */
+    text-shadow: 1px 1px 2px #000; 
+}
+
+/* Make sure paragraphs inside don't add extra bottom margin */
+.bio-top-left p, .bio-bottom-right p {
+    margin: 0;
+}
+
+/* --- MOBILE FIX --- */
+/* On small screens, text over images gets squished. Stack it underneath instead. */
+@media (max-width: 768px) {
+    .bio-overlay-container {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .bio-top-left, .bio-bottom-right {
+        position: static; /* Un-pins the text */
+        max-width: 100%;
+        margin: 0;
+        border-radius: 0;
+    }
+}
