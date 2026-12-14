@@ -1,0 +1,118 @@
+.logo img {
+    width: 150px;
+    height: auto;
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    position: relative; /* This is the anchor point for the text */
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    /* Remove any max-width if you had it, so it stretches edge-to-edge */
+}
+
+.hero img {
+    width: 100%;
+    height: 500px; /* Adjust this to make the banner taller or shorter */
+    object-fit: cover; /* This is magic: it crops the image perfectly so it never looks stretched */
+    display: block;
+}
+
+/* --- TEXT OVER IMAGE --- */
+.hero-text {
+    position: absolute; /* Pulls the text out of the normal flow */
+    bottom: 0; /* Pins it to the bottom of the image */
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    
+    /* This creates a gradient from transparent to black so the white text is readable */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 100%);
+    color: white; 
+    box-sizing: border-box;
+}
+
+.hero-text h1 {
+    color: white;
+    margin-bottom: 10px;
+    font-size: 2.5rem;
+    text-transform: uppercase;
+}
+
+.hero-text p {
+    color: #eee;
+    max-width: 800px; /* Keeps the paragraph from stretching too wide */
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+
+
+/* 1. Set up the background wrapper */
+.bg-wrapper {
+    position: relative;
+    z-index: 1;
+    
+    /* Background Image Setup */
+    background-image: url('../images/Lethal\ interjection\ fall\ off.jpg'); /* Update file name */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* Add padding so the text doesn't touch the very edges */
+    padding: 20px; 
+}
+
+/* 2. Create the low opacity overlay */
+.bg-wrapper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* Change the 0.85 to make it lighter or darker */
+    background-color: rgba(255, 255, 255, 0.75); 
+    
+    z-index: -1; /* Keeps it behind your text */
+}
+
+/* 3. Make sure your sections inside the wrapper look good */
+.bg-wrapper section {
+    background-color: transparent; /* Removes the white boxes so the background shows through */
+    box-shadow: none; /* Removes shadows so it blends nicely */
+}
+
+/* --- PARTNERS SECTION --- */
+.partners {
+    text-align: center; /* Centers the heading and the logos */
+    padding: 30px 20px; /* Makes the section smaller and tighter */
+    margin-bottom: 30px;
+}
+
+.partner-logos {
+    display: flex; /* Puts everything in a row */
+    justify-content: center; /* Centers the row of logos */
+    align-items: center; /* Aligns them vertically in the middle */
+    gap: 20px; /* Space between each logo */
+    flex-wrap: nowrap; /* Forces them to stay on ONE line */
+}
+
+.partner-logos img {
+    width: 100px; /* Adjust this to make the logos smaller or bigger */
+    height: auto; /* Keeps them from stretching */
+    object-fit: contain; /* Ensures the whole logo fits without cutting off */
+}
+
+/* --- MOBILE FIX --- */
+/* If the screen is too small, stack them neatly instead of squishing them */
+@media (max-width: 600px) {
+    .partner-logos {
+        flex-wrap: wrap; /* Allows wrapping on phones */
+    }
+    .partner-logos img {
+        width: 80px;
+    }
+}
